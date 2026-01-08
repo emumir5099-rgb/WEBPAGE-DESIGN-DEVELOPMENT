@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SE Car House | Exotic Cars</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,Arial,sans-serif}
+body{line-height:1.6;color:#fff;background:#111}
+a{text-decoration:none;color:inherit}
+section{padding:60px 20px;max-width:1200px;margin:auto}
+h2{margin-bottom:30px;font-size:2rem;text-align:center;color:#fff}
+
+/* Hero */
+.hero{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;height:100vh;background:url('https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg?cs=srgb&dl=pexels-mikebirdy-120049.jpg&fm=jpg') center/cover no-repeat;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.hero-content{position:relative;z-index:1}
+.hero h1{font-size:3rem;margin-bottom:10px}
+.hero p{font-size:1.2rem;margin-bottom:20px;color:#ddd}
+.hero button{padding:12px 25px;background:#25d366;color:#000;font-weight:bold;border:none;border-radius:6px;cursor:pointer;transition:0.3s}
+.hero button:hover{background:#128c7e;color:#fff}
+
+/* About */
+#about{background:#1a1a1a;border-radius:12px;text-align:center;color:#ddd}
+#about p{max-width:800px;margin:20px auto;font-size:1.1rem;line-height:1.8}
+
+/* Inventory */
+#cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.car{background:#222;border-radius:12px;overflow:hidden;box-shadow:0 6px 15px rgba(0,0,0,.5);transition:transform 0.3s;text-align:center}
+.car:hover{transform:translateY(-5px)}
+.car img{width:100%;height:160px;object-fit:cover}
+.car h3{margin:10px 0 5px}
+.price{color:#4caf50;font-weight:bold;margin-bottom:10px}
+.car button{padding:10px 15px;background:#25d366;color:#000;border:none;border-radius:5px;font-weight:bold;cursor:pointer;transition:0.3s}
+.car button:hover{background:#128c7e;color:#fff}
+
+/* Reviews */
+#reviews{background:#1a1a1a;border-radius:12px;text-align:center}
+.review{background:#222;padding:20px;margin:15px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.review p{margin-bottom:10px}
+.review span{color:#4caf50;font-weight:bold}
+
+/* Cart */
+#cart-section{background:#222;padding:20px;margin-top:30px;border-radius:12px;text-align:left}
+.cart-item{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cart-item img{width:60px;height:40px;object-fit:cover;border-radius:5px}
+.cart-item span{flex:1}
+#submit-order{padding:10px 20px;background:#25d366;color:#000;border:none;border-radius:5px;font-weight:bold;cursor:pointer}
+#submit-order:hover{background:#128c7e;color:#fff}
+
+/* Buttons */
+button{cursor:pointer}
+@media(max-width:768px){.hero h1{font-size:2.2rem}.hero p{font-size:1rem}}
+</style>
+</head>
+<body>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Welcome to SE Car House</h1>
+    <p>Your destination for 50+ Exotic & Luxury Cars</p>
+    <button onclick="document.getElementById('inventory').scrollIntoView({behavior:'smooth'})">View Cars</button>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+  <h2>About SE Car House</h2>
+  <p>SE Car House is a premium car showroom offering an exclusive selection of exotic, luxury, and high-performance vehicles from around the world. We provide detailed information, competitive pricing, and an easy ordering system. Our goal is to bring your dream car closer to reality.</p>
+</section>
+
+<!-- Inventory Section -->
+<section id="inventory">
+  <h2>Our Cars</h2>
+  <div id="cars"></div>
+</section>
+
+<!-- Customer Reviews Section -->
+<section id="reviews">
+  <h2>Customer Reviews</h2>
+  <div class="review">
+    <p>"Amazing service and stunning cars! Highly recommend SE Car House."</p>
+    <span>- John D.</span>
+  </div>
+  <div class="review">
+    <p>"The exotic car collection is just wow. Smooth order process too."</p>
+    <span>- Sarah K.</span>
+  </div>
+  <div class="review">
+    <p>"Best place to find luxury cars online. Fast response and helpful staff."</p>
+    <span>- Michael B.</span>
+  </div>
+</section>
+
+<!-- Cart + Order Form -->
+<section id="cart-section">
+  <h2>Your Cart</h2>
+  <div id="cart"></div>
+  <form id="order-form" action="https://formspree.io/f/xpqzpzav" method="POST">
+    <input type="hidden" name="order-details" id="order-details">
+    <button type="submit" id="submit-order">Submit Order</button>
+  </form>
+</section>
+
+<script>
+// ৫০টা Unique Cars
+const cars = [
+{name:"Lamborghini Aventador",price:393695,img:"https://res.cloudinary.com/unix-center/image/upload/c_limit,dpr_3.0,f_auto,fl_progressive,g_center,h_580,q_75,w_906/kxxsmpxaopxf5gzec22w.jpg"},
+{name:"Ferrari SF90 Stradale",price:625000,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF12Xe2oSzM_olFqnaozNKAKL8iaiqsaLxQg&s"},
+{name:"Porsche 911 Turbo S",price:204000,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBiVG7R2JC-gGAr_m2zFj95suDBCMDkZLNqQ&s"},
+{name:"McLaren 720S",price:299000,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKbt07CTSDqmg5xe6vSN3mJUxCkUmkCCGorg&s"},
+{name:"Aston Martin DB11",price:205600,img:"https://cdn.motor1.com/images/mgl/NROq2/s3/2020-aston-martin-db11.jpg"},
+{name:"Bugatti Chiron",price:2998000,img:"https://upload.wikimedia.org/wikipedia/commons/1/18/Bugatti_Chiron_1.jpg"},
+{name:"Koenigsegg Jesko",price:3000000,img:"https://i.ytimg.com/vi/tMRUTFZ0Ass/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCznSNhHuSdgwdbNrgT7dc3LY4i7w"},
+{name:"Pagani Huayra",price:2700000,img:"https://cdn.motor1.com/images/mgl/vxZqKK/s1/pagani-huayra-epitome.jpg"},
+{name:"Rolls-Royce Phantom",price:450000,img:"https://i.ytimg.com/vi/7OgDl5CU-vM/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCd8BvFdb4oJRHZLQ1LH0qsOZDaIA"},
+{name:"Bentley Continental GT",price:202500,img:"https://www.bentleymedia.com/_imagehandler/getimage/1795de34-a564-4f3a-88e8-2a94f71b62dd?mode=max;w=1920&h=500&format=jpg&quality=80"},
+{name:"Mercedes-AMG GT R",price:163000,img:"https://cdn.motor1.com/images/mgl/kXrEN/s3/mercedes-amg-gt.jpg"},
+{name:"BMW M8",price:133000,img:"https://stimg.cardekho.com/images/carexteriorimages/930x620/BMW/M8-Coupe-Competition/10583/1762779385889/front-left-side-47.jpg"},
+{name:"Audi R8 V10",price:169900,img:"https://cdn.motor1.com/images/mgl/Jp3Nn/s1/audi-r8-v10-performance.jpg"},
+{name:"Chevrolet Corvette C8",price:59900,img:"https://images.collectingcars.com/067477/mainimage.jpg?w=1263&fit=fillmax&crop=edges&auto=format,compress&cs=srgb&q=85"},
+{name:"Jaguar F-Type R",price:105000,img:"https://media.carsandbids.com/cdn-cgi/image/width=2080,quality=70/438ad923cef6d8239e95d61e7d6849486bae11d9/photos/3zqNRy8L-tJC4hIjZKg-(edit).jpg?t=172782022378"},
+{name:"Tesla Roadster",price:200000,img:"https://topelectricsuv.com/wp-content/uploads/2025/11/Tesla-Roadster-2.0-front-three-quarters.jpg"},
+{name:"Nissan GT-R Nismo",price:210000,img:"https://bringatrailer.com/wp-content/uploads/2023/06/2021_nissan_gt-r_j1j07442-64694.jpg?fit=940%2C627"},
+{name:"Alfa Romeo Giulia Quadrifoglio",price:75000,img:"https://media.autoexpress.co.uk/image/private/s--X-WVjvBW--/f_auto,t_content-image-full-desktop@1/v1726058668/autoexpress/2024/09/Alfa%20Romeo%20Giulia%20Quadrifoglio%202024-5.jpg"},
+{name:"Maserati GranTurismo",price:134000,img:"https://www.maseratiofwestport.com/wp-content/uploads/2023/09/New-2024-Maserati-GranTurismo-Trofeo.jpg"},
+{name:"Lotus Evora GT",price:96000,img:"https://hips.hearstapps.com/hmg-prod/images/dsc00077-jpg-1646144680.jpg?resize=2048:*"},
+{name:"Lamborghini Huracan EVO",price:261274,img:"https://www.luxurysportcarsdubai.com/wp-content/uploads/2024/10/Rent-Lamborghini-Huracan-Evo-Coupe-in.jpg"},
+{name:"Ferrari 488 Pista",price:330000,img:"https://di-uploads-pod16.dealerinspire.com/augustluxurymotorcars/uploads/2024/06/ferrari-488-pista-sold-by-august-motorcars-4.jpg"},
+{name:"Porsche Taycan Turbo S",price:185000,img:"https://images.pistonheads.com/nimg/48751/tay3.jpg"},
+{name:"McLaren 600LT",price:240000,img:"https://cdn.motor1.com/images/mgl/j1QVR/s1/mclaren-600lt-mclaren-orange.jpg"},
+{name:"Aston Martin Vantage",price:150000,img:"https://autodesignmagazine.com/wp-content/uploads/2025/01/Aston-Martin-Vantage-Roadster_5-1.jpg"},
+{name:"Bugatti Veyron",price:1800000,img:"https://pictures.dealer.com/b/bramanbugatti/1234/74745599903d4730a0f0611bb9c7654f.jpg"},
+{name:"Koenigsegg Regera",price:2000000,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSBPA2Mr4KwsHGPN1BLW7xbBP14f_A4uN9LQ&s"},
+{name:"Pagani Zonda",price:1500000,img:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Pagani_Zonda_C12_%27chassis_001%27_Genf_2019_1Y7A5539.jpg/1200px-Pagani_Zonda_C12_%27chassis_001%27_Genf_2019_1Y7A5539.jpg"},
+{name:"Rolls-Royce Cullinan",price:330000,img:"https://www.gtplanet.net/wp-content/uploads/2024/10/image-120.jpg"},
+{name:"Bentley Bentayga",price:220000,img:"https://file.kelleybluebookimages.com/kbb/base/house/2025/2025-Bentley-Bentayga-FrontSide_BYBEN2501_640x480.jpg?downsize=382:*"},
+{name:"Mercedes-Maybach S650",price:200000,img:"https://stimg.cardekho.com/images/carexteriorimages/930x620/Mercedes-Benz/Maybach-S-Class/10866/1690453886358/front-view-118.jpg"},
+{name:"BMW i8",price:147500,img:"https://static0.pocketlintimages.com/wordpress/wp-content/uploads/wm/129822-cars-news-hands-on-bmw-i8-driving-the-supercar-of-the-future-image1-ZdsmY4T9Dk.jpg?w=1200&h=675&fit=crop"},
+{name:"Audi RS7",price:114000,img:"https://www.cnet.com/a/img/resize/b0fb1291f045209322a49379faa1ec7d99288b13/hub/2020/11/06/d7857572-5afe-48c3-9dfe-f91803d71768/2021-audi-rs7-008.jpg?auto=webp&width=768"},
+{name:"Chevrolet Camaro ZL1",price:63000,img:"https://media.carsandbids.com/cdn-cgi/image/width=2080,quality=70/39ba75f9b610a05237adc3ca976891cd48f5832c/photos/KYz6azpL-LN1RCWsHxE-(edit).jpg?t=171335032022"},
+{name:"Jaguar XE SV Project 8",price:192000,img:"https://www.cnet.com/a/img/resize/a564dd627830c5a8d4bfcc1a12fa0d46eebadc34/hub/2019/04/01/97940b2d-a018-4462-90ec-731db74767d3/ogi1-2019-jaguar-xe-sv-project-8-004.jpg?auto=webp&fit=crop&height=1200&width=1200"},
+{name:"Tesla Model S Plaid",price:135000,img:"https://d2q97jj8nilsnk.cloudfront.net/images/tesla-model-s-plaid-0-60-fastest-tesla.jpg"},
+{name:"Nissan 370Z Nismo",price:45000,img:"https://hips.hearstapps.com/autoweek/assets/s3fs-public/2016_nissan_nismo_370z_01.jpg"},
+{name:"Alfa Romeo 4C",price:67000,img:"https://di-uploads-pod26.dealerinspire.com/alfaromeooffortlauderdale/uploads/2020/02/yellow-4c-1024x576.jpg"},
+{name:"Maserati MC20",price:210000,img:"https://www.classicandsportscar.com/sites/default/files/2023-06/Classic%20%26%20Sports%20Car%20%E2%80%93%20Future%20classic%20%E2%80%93%20Masserati%20MC20%20%E2%80%93%204.png"},
+{name:"Lotus Elise",price:55000,img:"https://issimi-vehicles-cdn.b-cdn.net/publicamlvehiclemanagement/VehicleDetails/229/1.jpg?width=3840&quality=75"},
+{name:"Lamborghini Urus",price:218000,img:"https://static0.carbuzzimages.com/wordpress/wp-content/uploads/2024/03/929795-7.jpg?q=50&fit=crop&w=825&dpr=1.5"},
+{name:"Ferrari Roma",price:222000,img:"https://www.lux-mag.com/wp-content/uploads/2023/08/FEATURE-3.jpg"},
+{name:"Porsche 718 Cayman",price:60000,img:"https://upload.wikimedia.org/wikipedia/commons/d/d8/2018_Porsche_718_Cayman_S_S-A_2.5_Front.jpg"},
+{name:"McLaren Speedtail",price:2250000,img:"https://cdn-ildlgbp.nitrocdn.com/pyiijAcbgrNxuDJDTyNzgfFodgrxNJUO/assets/images/optimized/rev-3e95fff/www.sportscarmarket.com/wp-content/uploads/2022/04/2020-mclaren-speedtail-main.jpg"},
+{name:"Aston Martin DBX",price:192000,img:"https://www.astonmartinranchomirage.com/static/dealer-12178/123-Aston_Martin_DBX707_AMR23_Edition_01.png"},
+{name:"Bugatti Divo",price:5800000,img:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Bugatti_Divo%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0029%29.jpg/1200px-Bugatti_Divo%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0029%29.jpg"},
+{name:"Koenigsegg Gemera",price:1700000,img:"https://carexamer.com/blog/wp-content/uploads/2025/07/Koenigsegg-Gemera-Problems-Common-Issues-and-Repair-Costs.jpg"},
+{name:"Pagani Imola",price:5000000,img:"https://media.evo.co.uk/image/private/s--X-WVjvBW--/f_auto,t_content-image-full-desktop@1/v1583758067/evo/2020/03/Pagani%20Imola%20Geneva%20-6.jpg"},
+{name:"Rolls-Royce Ghost",price:315000,img:"https://hips.hearstapps.com/hmg-prod/images/2025-rolls-royce-ghost-ii-29-67053b7543813.jpg?crop=0.580xw:0.438xh;0.260xw,0.391xh&resize=2048:*"},
+{name:"Bentley Mulsanne",price:335000,img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Bentley_Mulsanne_%E2%80%93_Frontansicht_%285%29%2C_30._August_2011%2C_D%C3%BCsseldorf.jpg/1200px-Bentley_Mulsanne_%E2%80%93_Frontansicht_%285%29%2C_30._August_2011%2C_D%C3%BCsseldorf.jpg"},
+{name:"Mercedes-AMG S63",price:150000,img:"https://hips.hearstapps.com/hmg-prod/images/2025-mercedes-amg-s63-e-performance-105-67d450d9c899a.jpg?crop=0.685xw:0.578xh;0.174xw,0.334xh&resize=2048:*"},
+{name:"BMW M5 Competition",price:112000,img:"https://www.cnet.com/a/img/resize/51e62d264c87e27e3d9ab0b81d129120c03efd06/hub/2021/10/13/0652789e-b01c-4c7f-afd5-a61762a4ebab/ogi1-2022-bmw-m5-cs-011.jpg?auto=webp&fit=crop&height=900&width=1200"},
+{name:"Audi e-tron GT",price:99000,img:"https://images.hgmsites.net/hug/audi-e-tron-gt_100800800_h.jpg"},
+{name:"Chevrolet Corvette Z06",price:90000,img:"https://static01.nyt.com/images/2014/01/14/automobiles/autoshow/corvette-z06-slides-slide-W64Q/corvette-z06-slides-slide-W64Q-superJumbo.jpg"}
+];
+
+const carsDiv = document.getElementById("cars");
+const cartDiv = document.getElementById("cart");
+const orderDetailsInput = document.getElementById("order-details");
+let cart = [];
+
+function renderCars(){
+  carsDiv.innerHTML = "";
+  cars.forEach((car,index)=>{
+    carsDiv.innerHTML += `
+      <div class="car">
+        <img src="${car.img}" alt="${car.name}">
+        <h3>${car.name}</h3>
+        <p class="price">$ ${car.price.toLocaleString()}</p>
+        <button onclick="addToCart(${index})">Add to Cart</button>
+      </div>
+    `;
+  });
+}
+
+function addToCart(index){
+  cart.push(cars[index]);
+  updateCart();
+  // Scroll to cart section
+  document.getElementById('cart-section').scrollIntoView({behavior:'smooth'});
+}
+
+function updateCart(){
+  cartDiv.innerHTML = "";
+  let details = "";
+  cart.forEach(c=>{
+    cartDiv.innerHTML += `
+      <div class="cart-item">
+        <img src="${c.img}" alt="${c.name}">
+        <span>${c.name} - $ ${c.price}</span>
+      </div>
+    `;
+    details += `${c.name} - $${c.price}\n`;
+  });
+  orderDetailsInput.value = details;
+}
+
+// Initial render
+renderCars();
+</script>
+
+</body>
+</html>

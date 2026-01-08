@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samiya Cake House</title>
+<style>
+*{box-sizing:border-box;}
+body{margin:0;font-family:Poppins,Arial,sans-serif;background:#f4f6f8;color:#333;}
+header{background:rgba(233,30,99,0.9);color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;}
+header h1{margin:0;font-size:22px;}
+nav a{color:#fff;margin-left:15px;text-decoration:none;font-weight:500;font-size:14px;}
+.hero{background:url('https://www.abakeshop.com/cdn/shop/collections/New_Styles_Collection_1200x600_crop_center.jpg?v=1749448479') center/cover no-repeat;color:#fff;text-align:center;padding:80px 20px;position:relative;}
+.hero::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.3);}
+.hero h2, .hero p{position:relative;z-index:1;}
+.hero h2{font-size:36px;margin-bottom:10px;}
+.hero p{font-size:16px;}
+.container{padding:30px 20px;}
+.section-title{text-align:center;font-size:26px;margin-bottom:25px;}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
+.card{background:#fff;border-radius:12px;box-shadow:0 6px 15px rgba(0,0,0,.1);overflow:hidden;transition:.3s;position:relative;}
+.card:hover{transform:translateY(-5px);}
+.card img{width:100%;height:150px;object-fit:cover;}
+.banner{position:absolute;background:red;color:#fff;padding:5px 10px;font-size:12px;font-weight:bold;border-radius:5px;top:10px;left:10px;z-index:10;}
+.special-banner{background:orange;}
+.card .info{padding:10px;}
+.card h3{margin:0 0 5px;font-size:16px;}
+.price{color:#e91e63;font-weight:600;margin-bottom:8px;}
+.card button{width:100%;background:#e91e63;color:#fff;border:none;padding:8px;border-radius:6px;cursor:pointer;font-size:14px;}
+.card button:hover{background:#b0003a;}
+.cart{background:#fff;padding:15px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.1);margin:20px 0;}
+.cart h3{text-align:center;margin-bottom:10px;}
+.cart-items{max-height:300px;overflow-y:auto;margin-bottom:10px;}
+.cart-item{display:flex;align-items:center;margin-bottom:8px;}
+.cart-item img{width:40px;height:40px;object-fit:cover;margin-right:10px;border-radius:5px;}
+.cart-item span{flex:1;}
+.cart-total{text-align:right;font-weight:600;margin-top:5px;margin-bottom:10px;}
+.order-form{background:#fff;padding:25px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.1);margin:40px auto;max-width:500px;}
+.order-form h3{text-align:center;margin-bottom:15px;}
+.order-form img{width:100%;border-radius:10px;margin-bottom:10px;}
+.order-form input, .order-form textarea, .order-form select{width:100%;padding:10px;margin-bottom:12px;border-radius:5px;border:1px solid #ccc;}
+.order-form button{width:100%;padding:12px;background:#e91e63;color:#fff;border:none;border-radius:6px;font-size:15px;cursor:pointer;}
+.order-form button:hover{background:#b0003a;}
+footer{background:#111;color:#bbb;text-align:center;padding:15px;margin-top:30px;font-size:14px;}
+@media(max-width:600px){.hero h2{font-size:28px;}.hero p{font-size:14px;}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Samiya Cake House</h1>
+<nav>
+<a href="#">Home</a>
+<a href="#products">Cakes</a>
+<a href="#order">Order</a>
+<a href="#">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Fresh & Delicious Cakes</h2>
+<p>Handmade cakes for every occasion</p>
+</section>
+
+<section class="container" id="products">
+<h2 class="section-title">Our Cakes Collection</h2>
+<div class="products" id="productList"></div>
+<div class="cart">
+<h3>Your Cart</h3>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-total" id="cartTotal">Total: $0.00</div>
+</div>
+</section>
+
+<section class="order-form" id="order">
+<h3>Place Your Order</h3>
+<form id="orderForm" action="https://formspree.io/f/mldqydvq" method="POST">
+<img id="orderImg" src="https://via.placeholder.com/300x200">
+<input type="text" id="cakeName" name="cake" placeholder="Cake Name" readonly required>
+<label>Weight / Size</label>
+<select id="weight">
+  <option value="1">1 Pound</option>
+  <option value="2">2 Pound</option>
+  <option value="3">3 Pound</option>
+  <option value="5">5 Pound</option>
+</select>
+<label>Delivery Area</label>
+<select id="delivery">
+  <option value="inside">Inside Dhaka (+৳100)</option>
+  <option value="outside">Outside Dhaka (+৳200)</option>
+</select>
+<input type="text" id="cakePrice" name="price" placeholder="Total Price (BDT)" readonly required>
+<input type="text" name="name" placeholder="Your Name" required>
+<input type="text" name="phone" placeholder="Phone" required>
+<textarea name="address" placeholder="Address" required></textarea>
+<button type="submit">Submit Order</button>
+</form>
+</section>
+
+<footer>
+<p>Developed by Emu | © 2025 Samiya Cake House</p>
+</footer>
+
+<script>
+const cakes = [
+{name:'Birthday Cake',price:1200,img:'https://www.onceuponachef.com/images/2012/11/Vanilla-Birthday-Cake-18-1200x1480.jpg',discount:0.1},
+{name:'Chocolate Cake',price:1500,img:'https://inbloombakery.com/wp-content/uploads/2022/04/chocolate-drip-cake-featured-image.jpg',discount:0.15},
+{name:'Vanilla Cake',price:1000,img:'https://thescranline.com/wp-content/uploads/2025/02/VANILLA-CAKE-25-S-01.jpg',discount:0.1},
+{name:'Strawberry Cake',price:1400,img:'https://pastrybysaloni.com/wp-content/uploads/2025/05/eggless-strawberry-cake-recipe.jpg',discount:0.2},
+{name:'Black Forest Cake',price:1600,img:'https://i.ytimg.com/vi/4g0WUw_dCvQ/hq720.jpg',discount:0.15},
+{name:'Red Velvet Cake',price:1800,img:'https://bakewithzoha.com/wp-content/uploads/2024/09/red-velvet-cake-featured-1.jpg',discount:0.2},
+{name:'Mango Cake',price:1400,img:'https://imhungryforthat.com/wp-content/uploads/2025/05/Mango-cake-735x1103.jpg',discount:0.15},
+{name:'Pineapple Cake',price:1400,img:'https://tatyanaseverydayfood.com/wp-content/uploads/2023/08/Pineapple-Coconut-Pina-Colada-Cake-Recipe-1.jpg',discount:0.15},
+{name:'Butterscotch Cake',price:1600,img:'https://www.cakesworld.in/images/web/butterscotch_22104.jpg',discount:0.2},
+{name:'Blueberry Cake',price:1700,img:'https://www.piesandtacos.com/wp-content/uploads/2024/06/Blueberry-Cake-7-scaled.jpg',discount:0.2}
+];
+
+const productList = document.getElementById('productList');
+const cartItemsDiv = document.getElementById('cartItems');
+const cartTotalDiv = document.getElementById('cartTotal');
+const cakeNameInput = document.getElementById('cakeName');
+const orderImg = document.getElementById('orderImg');
+const weightSelect = document.getElementById('weight');
+const deliverySelect = document.getElementById('delivery');
+const cakePriceInput = document.getElementById('cakePrice');
+let cart = [];
+
+function updateCart(){
+  cartItemsDiv.innerHTML='';
+  let total=0;
+  cart.forEach(item=>{
+    let price = item.price * Number(item.weight);
+    if(item.discount) price = price*(1-item.discount);
+    if(item.delivery==='inside') price+=100;
+    else if(item.delivery==='outside') price+=200;
+    total+=price;
+    cartItemsDiv.innerHTML+=`<div class="cart-item">
+      <img src="${item.img}" alt="${item.name}">
+      <span>${item.name} - ${item.weight}lb - ${item.delivery}</span>
+    </div>`;
+  });
+  cartTotalDiv.innerText='Total: ৳'+total.toFixed(2);
+  cakePriceInput.value = total;
+  orderDetails.value = cart.map(c=>`${c.name} - ${c.weight}lb - ${c.delivery}`).join('\n');
+}
+
+function addToCart(name,price,img,discount){
+  const cake={name,price,img,discount,weight:Number(weightSelect.value),delivery:deliverySelect.value};
+  cart.push(cake);
+  cakeNameInput.value = cake.name;
+  orderImg.src = cake.img;
+  updateCart();
+  location.href='#order';
+}
+
+weightSelect.addEventListener('change',()=>{
+  if(cart.length>0){
+    cart[cart.length-1].weight = Number(weightSelect.value);
+    updateCart();
+  }
+});
+deliverySelect.addEventListener('change',()=>{
+  if(cart.length>0){
+    cart[cart.length-1].delivery = deliverySelect.value;
+    updateCart();
+  }
+});
+
+cakes.forEach(cake=>{
+  const special = ['Strawberry Cake','Mango Cake','Pineapple Cake','Blueberry Cake'];
+  const bannerClass = special.includes(cake.name)? 'banner special-banner':'banner';
+  productList.innerHTML+=`<div class="card">
+    <div class="${bannerClass}">Sale</div>
+    <img src="${cake.img}" alt="${cake.name}">
+    <div class="info">
+      <h3>${cake.name}</h3>
+      <div class="price">৳${cake.price} - ${cake.discount*100}% Off</div>
+      <button type="button" onclick="addToCart('${cake.name}',${cake.price},'${cake.img}',${cake.discount})">Add to Cart</button>
+    </div>
+  </div>`;
+});
+
+document.getElementById('orderForm').addEventListener('submit', function(e){
+  if(cart.length===0){alert('Please add items to your order before submitting.'); e.preventDefault(); return;}
+  alert('Thank you for your order! Your delicious cakes will be delivered soon 🎂🍰');
+});
+</script>
+
+</body>
+</html>

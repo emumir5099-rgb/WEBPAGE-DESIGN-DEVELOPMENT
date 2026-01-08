@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Join Now - Socially</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .signup-container {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fdf2f8; /* হালকা গোলাপি ব্যাকগ্রাউন্ড */
+        }
+        .signup-box {
+            background: #fff;
+            padding: 40px;
+            width: 450px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .signup-box h2 { margin-bottom: 20px; color: #222; }
+        .input-group { margin-bottom: 15px; }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
+        .input-group input:focus { border-color: #df4881; }
+        .signup-box .btn { width: 100%; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="signup-box">
+            <h2>Create Account</h2>
+            <form action="#">
+                <div class="input-group"><input type="text" placeholder="Full Name" required></div>
+                <div class="input-group"><input type="email" placeholder="Email Address" required></div>
+                <div class="input-group"><input type="password" placeholder="Password" required></div>
+                <button type="submit" class="btn">Join Now</button>
+            </form>
+            <p style="margin-top: 15px;">Already a member? <a href="login.html" style="color: #c430d7;">Login</a></p>
+        </div>
+    </div>
+</body>
+</html>
