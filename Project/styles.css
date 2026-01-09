@@ -1,0 +1,100 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.hero{
+  width: 100%;
+  background-image: url(B13-A01-Knowledge-Vault/assets/hero-bg.png);
+  background-position: center;
+  background-size: cover;
+  padding: 10px 10%;
+  min-height: 100vh;
+}
+nav{
+ width: 100%;
+ height: 90px;
+ display: flex;
+ flex-direction: row;
+ justify-content: space-between;
+ align-items: center;
+ padding: 0 120px;
+ background: transparent;
+ position: absolute;
+ 
+}
+nav ul{
+   display: flex;
+   gap: 30px;
+   list-style: none;
+   justify-content: space-between;
+}
+nav ul li{
+  width: auto;
+  height: 34px;
+  justify-content: flex-start;
+  color: white;
+}
+nav ul li a{
+  text-decoration: none;
+  text-align: center;
+  transition: 0.3s;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+}
+nav ul li a:hover{
+  color: green;
+}
+.nav-btn{
+  background-color: green;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.nav-btn:hover{
+  background-color: rgb(1, 55, 1);
+}
+.hero-content{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  margin-top: 150px;
+}
+.hero-content h1{
+  font-size: 56px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.green-text{
+  color: green;
+}
+.hero-button{
+  display: flex;
+  gap: 20px;
+  margin-top: 30px;
+}
+.hero-button .btn{
+  background-color: green;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.hero-button .btn-2{
+  background: transparent;
+  color: white;
+  padding: 12px 24px;
+  border: 1px solid white;
+  border-radius: 6px;
+  cursor: pointer;
+
+}
